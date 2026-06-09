@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>BoxShot Studio — AI gift box mockups</title>
+<meta name="description" content="Free AI mockup generator for product boxes with custom ribbons. Powered by Pollinations." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E📦%3C/text%3E%3C/svg%3E" />
+<style>
+  :root {
+    --bg: #0f1115;
+    --card: #1a1d24;
+    --border: #2a2f3a;
+    --text: #e6e8ec;
+    --muted: #9aa0a8;
+    --accent: #ff6b6b;
+    --accent2: #4ecdc4;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+  header {
+    text-align: center;
+    padding: 2.5rem 1rem 1rem;
+  }
+  header h1 {
+    margin: 0 0 0.5rem;
+    font-size: 2.2rem;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  header p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 1rem;
+  }
+  main {
+    flex: 1;
+    max-width: 720px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 1rem;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+  label {
+    display: block;
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin-bottom: 0.4rem;
+    font-weight: 500;
+  }
+  textarea, input[type="text"], input[type="password"] {
+    width: 100%;
+    background: #0c0e12;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.75rem;
+    color: var(--text);
+    font-size: 0.95rem;
+    font-family: inherit;
+    resize: vertical;
+  }
+  textarea:focus, input:focus {
+    outline: none;
+    border-color: var(--accent);
+  }
+  textarea { min-height: 80px; }
+  .row { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+  .row > * { flex: 1; min-width: 180px; }
+  button {
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 0.85rem 1.5rem;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    width: 100%;
+    margin-top: 1rem;
+    transition: transform 0.1s, opacity 0.2s;
+  }
+  button:hover { transform: translateY(-1px); }
+  button:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+  .preset-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+  }
+  .preset {
+    background: #0c0e12;
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 0.45rem 0.9rem;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .preset:hover { border-color: var(--accent); }
+  .preset.active { background: var(--accent); border-color: var(--accent); }
+  .preset-row-toggle { width: auto; margin: 0; padding: 0.45rem 0.9rem; font-weight: 500; }
+  #output {
+    text-align: center;
+    min-height: 240px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--muted);
+    background: #0c0e12;
+    border-radius: 8px;
+    padding: 1rem;
+  }
+  #output img {
+    max-width: 100%;
+    max-height: 480px;
+    border-radius: 6px;
+  }
+  .actions {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 0.75rem;
+  }
+  .actions a, .actions button {
+    flex: 1;
+    background: #2a2f3a;
+    color: var(--text);
+    padding: 0.5rem;
+    font-size: 0.9rem;
+    text-decoration: none;
+    text-align: center;
+    margin: 0;
+  }
+  .actions a:hover, .actions button:hover { background: var(--accent); }
+  .footer {
+    text-align: center;
+    padding: 1.5rem 1rem;
+    color: var(--muted);
+    font-size: 0.85rem;
+  }
+  .footer a { color: var(--accent2); text-decoration: none; }
+  .error {
+    background: #2a1a1f;
+    border: 1px solid #5a2a30;
+    color: #ff9999;
+    padding: 0.75rem 1rem;
+    border-radius: 8px;
+    margin-top: 0.75rem;
+    font-size: 0.9rem;
+  }
+  .status { font-size: 0.9rem; color: var(--muted); margin-top: 0.5rem; text-align: center; }
+</style>
+</head>
+<body>
+<header>
+  <h1>📦 BoxShot Studio</h1>
+  <p>Studio-quality product photos of gift boxes with custom ribbons — free, instant, AI-powered.</p>
+</header>
+
+<main>
+  <div class="card">
+    <label for="prompt">Describe your box</label>
+    <textarea id="prompt" placeholder="A square white gift box with a wide red satin ribbon tied into a bow on top, centered on a dark wooden table, studio lighting, 8K product photography">A square white gift box with a wide red satin ribbon tied into a bow on top, centered on a dark wooden table, studio lighting from upper left, soft shadow, 8K product photography</textarea>
+
+    <div class="row" style="margin-top: 1rem;">
+      <div>
+        <label for="model">Model</label>
+        <select id="model" style="width:100%;background:#0c0e12;border:1px solid var(--border);border-radius:8px;padding:0.75rem;color:var(--text);font-size:0.95rem;">
+          <option value="flux">Flux (default)</option>
+          <option value="nanobanana">NanoBanana</option>
+          <option value="kontext">Kontext</option>
+          <option value="gptimage">GPT Image</option>
+          <option value="zimage">Z-Image (fast)</option>
+          <option value="klein">Klein</option>
+        </select>
+      </div>
+      <div>
+        <label for="size">Size</label>
+        <select id="size" style="width:100%;background:#0c0e12;border:1px solid var(--border);border-radius:8px;padding:0.75rem;color:var(--text);font-size:0.95rem;">
+          <option value="1024x1024">1024×1024 (square)</option>
+          <option value="1024x1536">1024×1536 (portrait)</option>
+          <option value="1536x1024">1536×1024 (landscape)</option>
+        </select>
+      </div>
+    </div>
+
+    <label style="margin-top:1rem;display:block;">Quick presets</label>
+    <div class="preset-row" id="presets">
+      <button class="preset preset-row-toggle active" data-prompt="A square white gift box with a wide red satin ribbon tied into a bow on top, centered on a dark wooden table, studio lighting from upper left, soft shadow, 8K product photography">🎀 Red bow</button>
+      <button class="preset preset-row-toggle" data-prompt="A white gift box with a gold silk ribbon tied in a bow, vintage style, dark mahogany wood background, warm side lighting, soft bokeh, luxury catalog aesthetic, hyper realistic, 8K">✨ Gold vintage</button>
+      <button class="preset preset-row-toggle" data-prompt="A single white square gift box with a red ribbon tied in a cross pattern around it, light gray marble surface, even studio lighting, no shadow, product catalog style, 4K, clean composition">➕ Red cross</button>
+      <button class="preset preset-row-toggle" data-prompt="A matte white square gift box on a white linen tablecloth, tied with a thin pale pink satin ribbon in a delicate bow, soft window light from the left, airy, pastel, ethereal mood, 8K product photography">🌸 Pink pastel</button>
+    </div>
+
+    <button id="generate" style="margin-top: 1.5rem;">Generate mockup</button>
+    <div id="status" class="status"></div>
+  </div>
+
+  <div class="card">
+    <label>Result</label>
+    <div id="output">Your generated mockup will appear here.</div>
+    <div class="actions" id="actions" style="display:none;">
+      <a id="download" download>Download</a>
+      <button id="regen">Regenerate</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <details>
+      <summary style="cursor:pointer;color:var(--muted);font-size:0.95rem;">⚙️ Use your own Pollinations API key (BYOP)</summary>
+      <p style="color:var(--muted);font-size:0.9rem;margin:0.75rem 0;">
+        Without a key, generation uses the shared free tier (rate-limited).
+        Paste your secret key (<code>sk_…</code>) from
+        <a href="https://enter.pollinations.ai" target="_blank" style="color:var(--accent2);">enter.pollinations.ai</a>
+        to use your own Pollen balance. Your key is stored only in this browser.
+      </p>
+      <input type="password" id="apikey" placeholder="sk_…  (optional)" autocomplete="off" />
+      <button id="savekey" style="background:#2a2f3a;margin-top:0.5rem;">Save key to this browser</button>
+      <button id="clearkey" style="background:#2a2f3a;margin-top:0.5rem;">Clear key</button>
+    </details>
+  </div>
+
+  <p class="footer">
+    Made with 💛 by <a href="https://github.com/stephenyhb" target="_blank">@stephenyhb</a>
+    · powered by <a href="https://pollinations.ai" target="_blank">Pollinations AI</a>
+    · <a href="https://github.com/stephenyhb/boxshot-studio" target="_blank">Source on GitHub</a>
+  </p>
+</main>
+
+<script>
+  const $ = (id) => document.getElementById(id);
+  const promptEl = $('prompt');
+  const modelEl = $('model');
+  const sizeEl = $('size');
+  const out = $('output');
+  const actions = $('actions');
+  const dl = $('download');
+  const regen = $('regen');
+  const status = $('status');
+  const apikeyEl = $('apikey');
+  const savekey = $('savekey');
+  const clearkey = $('clearkey');
+
+  // Load saved key
+  const savedKey = localStorage.getItem('boxshot_key') || '';
+  if (savedKey) apikeyEl.value = savedKey;
+
+  // Preset wiring
+  document.querySelectorAll('.preset').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.preset').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      promptEl.value = btn.dataset.prompt;
+    });
+  });
+
+  // Key persistence
+  savekey.addEventListener('click', () => {
+    const k = apikeyEl.value.trim();
+    if (k) {
+      localStorage.setItem('boxshot_key', k);
+      status.textContent = '✓ Key saved to this browser.';
+    }
+  });
+  clearkey.addEventListener('click', () => {
+    localStorage.removeItem('boxshot_key');
+    apikeyEl.value = '';
+    status.textContent = 'Key cleared.';
+  });
+
+  async function generate() {
+    const prompt = promptEl.value.trim();
+    if (!prompt) {
+      status.textContent = 'Please enter a description first.';
+      return;
+    }
+    const model = modelEl.value;
+    const [w, h] = sizeEl.value.split('x');
+    const key = apikeyEl.value.trim() || localStorage.getItem('boxshot_key') || '';
+
+    status.textContent = 'Generating… (this can take 5-15 seconds)';
+    $('generate').disabled = true;
+    regen.disabled = true;
+    out.innerHTML = '<div>🎨 Painting your box…</div>';
+
+    try {
+      // Use the Pollinations /image/{prompt} endpoint
+      // BYOP: pass key as ?key= or Authorization header
+      const url = `https://gen.pollinations.ai/image/${encodeURIComponent(prompt)}?model=${model}&width=${w}&height=${h}&nologo=true&seed=${Math.floor(Math.random() * 1e9)}`;
+
+      const headers = { 'User-Agent': 'BoxShot-Studio/1.0' };
+      if (key) headers['Authorization'] = `Bearer ${key}`;
+
+      const resp = await fetch(url, { headers });
+
+      if (!resp.ok) {
+        const errText = await resp.text();
+        let msg = `HTTP ${resp.status}`;
+        try {
+          const j = JSON.parse(errText);
+          msg = j.error?.message || j.message || msg;
+        } catch { msg = errText.slice(0, 200) || msg; }
+        throw new Error(msg);
+      }
+
+      const blob = await resp.blob();
+      const objUrl = URL.createObjectURL(blob);
+
+      out.innerHTML = `<img src="${objUrl}" alt="Generated box mockup" />`;
+      dl.href = objUrl;
+      dl.download = `boxshot-${Date.now()}.jpg`;
+      actions.style.display = 'flex';
+      status.textContent = `✓ Generated ${(blob.size / 1024).toFixed(0)} KB · model=${model}`;
+    } catch (e) {
+      out.innerHTML = `<div>Click "Generate" to try again.</div>`;
+      status.innerHTML = `<div class="error">⚠ ${e.message}</div>`;
+    } finally {
+      $('generate').disabled = false;
+      regen.disabled = false;
+    }
+  }
+
+  $('generate').addEventListener('click', generate);
+  regen.addEventListener('click', generate);
+
+  // Allow Cmd/Ctrl+Enter to generate
+  promptEl.addEventListener('keydown', (e) => {
+    if ((e.metaKey || e.ctrlKey) && e.key === 'Enter') generate();
+  });
+</script>
+</body>
+</html>
